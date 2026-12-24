@@ -23,7 +23,8 @@ function isReadStatement(query: unknown): boolean {
 
 function createDb(uri: string) {
   const pool = mysql.createPool({
-    uri,
+    uri: uri.replace(/[?&]ssl-mode=[^&]+/i, ""),
+    ssl: /ssl-mode=REQUIRED/i.test(uri) ? { rejectUnauthorized: false } : undefined,
     connectionLimit: 10,
     // mysql2 closes idle connections only when maxIdle is below connectionLimit.
     maxIdle: 5,
