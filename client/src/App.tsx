@@ -1,0 +1,65 @@
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/NotFound";
+import { Route, Switch } from "wouter";
+import ErrorBoundary from "./components/ErrorBoundary";
+import ScrollAnimations from "./components/ScrollAnimations";
+import ThemeToggle from "./components/ThemeToggle";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import { LanguageProvider } from "./contexts/LanguageContext";
+import About from "./pages/About";
+import Donate from "./pages/Donate";
+import Gallery from "./pages/Gallery";
+import Home from "./pages/Home";
+import Programs from "./pages/Programs";
+import Admin from "./pages/Admin";
+
+// NOTE: About pages
+// - When the app has many pages, lazy-load them instead of importing each one above:
+//   `const Foo = lazy(() => import("./pages/Foo"))`, and wrap `<Switch>` in `<Suspense>`
+// - A page imported above is fetched on every load, and Preview requests each source file
+//   separately, so the number of requests grows with the number of pages
+
+function Router() {
+  // make sure to consider if you need authentication for certain routes
+  return (
+    <Switch>
+      <Route path={"/"} component={Home} />
+      <Route path={"/about"} component={About} />
+      <Route path={"/programs"} component={Programs} />
+      <Route path={"/gallery"} component={Gallery} />
+      <Route path={"/donate"} component={Donate} />
+      <Route path={"/admin"} component={Admin} />
+      <Route path={"/404"} component={NotFound} />
+      {/* Final fallback route */}
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+// NOTE: About Theme
+// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
+//   to keep consistent foreground/background color across components
+// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+
+function App() {
+  return (
+    <ErrorBoundary>
+      <ThemeProvider
+        defaultTheme="light"
+        switchable
+      >
+        <LanguageProvider>
+          <TooltipProvider>
+            <Toaster />
+            <ThemeToggle />
+            <ScrollAnimations />
+            <Router />
+          </TooltipProvider>
+        </LanguageProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
+  );
+}
+
+export default App;

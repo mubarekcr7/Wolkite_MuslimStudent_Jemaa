@@ -1,0 +1,1 @@
+ALTER TABLE `site_programs` ADD `imageUrl` varchar(500);

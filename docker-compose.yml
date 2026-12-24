@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: wolkitejema-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wolkitejema
+      MYSQL_USER: wolkitejema_app
+      MYSQL_PASSWORD: wolkitejema_dev
+      MYSQL_ROOT_PASSWORD: wolkitejema_root_dev
+    ports:
+      - "3307:3306"
+    volumes:
+      - wolkitejema_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -pwolkitejema_root_dev --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  wolkitejema_mysql_data:
