@@ -5515,3 +5515,19 @@ iframe {
     padding-top: 112px !important;
   }
 }
+
+/* Donate page night-mode readability for "Where your contribution goes" */
+html.dark .donate-impact-strip {
+  background: #101f34;
+  border-color: rgba(255, 255, 255, .14);
+}
+
+html.dark .donate-impact-badge,
+html.dark .donate-impact-badge span,
+html.dark .donate-impact-items strong {
+  color: #edf4ff !important;
+}
+
+html.dark .donate-impact-items p {
+  color: rgba(237, 244, 255, .82) !important;
+}
