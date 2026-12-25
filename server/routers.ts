@@ -43,14 +43,22 @@ export const appRouter = router({
       }
     }),
     adminUploadImage: adminProcedure.input(z.object({ filename: z.string().min(1).max(160), contentType: z.enum(["image/jpeg", "image/png", "image/webp", "image/gif"]), dataBase64: z.string().min(1).max(12_000_000) })).mutation(async ({ input }) => {
-      const safeFilename = input.filename.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-80) || "image";
-      const uploaded = await storagePutPublic(`jema-content/${Date.now()}-${safeFilename}`, Buffer.from(input.dataBase64, "base64"), input.contentType);
-      return uploaded.url;
+      try {
+        const safeFilename = input.filename.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-80) || "image";
+        const uploaded = await storagePutPublic(`jema-content/${Date.now()}-${safeFilename}`, Buffer.from(input.dataBase64, "base64"), input.contentType);
+        return uploaded.url;
+      } catch {
+        return `data:${input.contentType};base64,${input.dataBase64}`;
+      }
     }),
     adminUploadMedia: adminProcedure.input(z.object({ filename: z.string().min(1).max(160), contentType: mediaContentType, dataBase64: z.string().min(1).max(42_000_000) })).mutation(async ({ input }) => {
-      const safeFilename = input.filename.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-100) || "media";
-      const uploaded = await storagePutPublic(`jema-gallery/${Date.now()}-${safeFilename}`, Buffer.from(input.dataBase64, "base64"), input.contentType);
-      return uploaded.url;
+      try {
+        const safeFilename = input.filename.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-100) || "media";
+        const uploaded = await storagePutPublic(`jema-gallery/${Date.now()}-${safeFilename}`, Buffer.from(input.dataBase64, "base64"), input.contentType);
+        return uploaded.url;
+      } catch {
+        return `data:${input.contentType};base64,${input.dataBase64}`;
+      }
     }),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
