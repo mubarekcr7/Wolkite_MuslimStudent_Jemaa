@@ -5548,3 +5548,9 @@ html.dark .gallery-filters button[aria-pressed="true"] {
   background: #285845 !important;
   color: #ffffff !important;
 }
+
+@media (min-width: 1024px) {
+  .bank-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
