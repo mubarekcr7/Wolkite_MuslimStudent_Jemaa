@@ -1,4 +1,4 @@
-import { boolean, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { boolean, int, mediumtext, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -36,7 +36,7 @@ export const siteNews = mysqlTable("site_news", {
   excerptAmharic: text("excerptAmharic"),
   excerptOromo: text("excerptOromo"),
   excerptArabic: text("excerptArabic"),
-  imageUrl: varchar("imageUrl", { length: 500 }),
+  imageUrl: mediumtext("imageUrl"),
   dateLabel: varchar("dateLabel", { length: 80 }).notNull(),
   publishedAt: timestamp("publishedAt").defaultNow().notNull(),
   isPublished: boolean("isPublished").default(true).notNull(),
@@ -54,7 +54,7 @@ export const sitePrograms = mysqlTable("site_programs", {
   titleAmharic: varchar("titleAmharic", { length: 255 }),
   titleOromo: varchar("titleOromo", { length: 255 }),
   titleArabic: varchar("titleArabic", { length: 255 }),
-  imageUrl: varchar("imageUrl", { length: 500 }),
+  imageUrl: mediumtext("imageUrl"),
   category: varchar("category", { length: 120 }).notNull(),
   categoryAmharic: varchar("categoryAmharic", { length: 120 }),
   categoryOromo: varchar("categoryOromo", { length: 120 }),
@@ -91,8 +91,8 @@ export const siteGallery = mysqlTable("site_gallery", {
   titleOromo: varchar("titleOromo", { length: 255 }),
   titleArabic: varchar("titleArabic", { length: 255 }),
   mediaType: galleryMediaType.default("image").notNull(),
-  mediaUrl: varchar("mediaUrl", { length: 500 }),
-  thumbnailUrl: varchar("thumbnailUrl", { length: 500 }),
+  mediaUrl: mediumtext("mediaUrl"),
+  thumbnailUrl: mediumtext("thumbnailUrl"),
   description: text("description").notNull(),
   descriptionAmharic: text("descriptionAmharic"),
   descriptionOromo: text("descriptionOromo"),
