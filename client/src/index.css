@@ -5531,3 +5531,20 @@ html.dark .donate-impact-items strong {
 html.dark .donate-impact-items p {
   color: rgba(237, 244, 255, .82) !important;
 }
+
+/* Gallery filter buttons night-mode readability */
+html.dark .gallery-filter-pill,
+html.dark .gallery-filters {
+  background: #101f34;
+  border-color: rgba(255, 255, 255, .16);
+}
+
+html.dark .gallery-filters button {
+  color: rgba(237, 244, 255, .86) !important;
+}
+
+html.dark .gallery-filters button.is-active,
+html.dark .gallery-filters button[aria-pressed="true"] {
+  background: #285845 !important;
+  color: #ffffff !important;
+}
