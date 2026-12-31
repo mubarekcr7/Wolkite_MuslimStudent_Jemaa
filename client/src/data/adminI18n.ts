@@ -82,7 +82,7 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
   "For videos, YouTube embed URLs and MP4/WebM links are supported.": { am: "ለቪዲዮ YouTube embed፣ MP4 ወይም WebM ዩአርኤል ይደገፋሉ።", om: "Viidiyoodhaaf URL YouTube embed, MP4 ykn WebM ni deeggarama." }, "Optional image shown before a video opens.": { am: "ቪዲዮው ከመከፈቱ በፊት የሚታይ አማራጭ ምስል።", om: "Suuraa filannoo viidiyoon dura mul'atu." },
   "Give students a little context when they open the story.": { am: "ተማሪዎች ትዝታውን ሲከፍቱ አጭር ማብራሪያ ይስጡ።", om: "Barattoonni yaadannoo kana yeroo banan ibsa gabaabaa kenni." }, "Keep the public memory of the jema current.": { am: "የማህበረሰቡን ይፋዊ ትዝታ ወቅታዊ ያድርጉ።", om: "Yaadannoo uummataa hawaasaa yeroo isaa irratti haaromsi." },
   "Uploading…": { am: "በመጫን ላይ…", om: "Olkaa'amaa jira…" }, "Saving…": { am: "በማስቀመጥ ላይ…", om: "Olkaa'amaa jira…" },
-  "No news items yet.": { am: "እስካሁን ዜና የለም።", om: "Ammaaf oduun hin jiru." }, "No programs yet.": { am: "እስካሁን ፕሮግራም የለም።", om: "Ammaaf sagantaan hin jiru." },
+  "No news items yet.": { am: "እስካሁን ዜና የለም።", om: "Ammaaf oduun hin jiru.", ar: "لا توجد أخبار بعد." }, "No programs yet.": { am: "እስካሁን ፕሮግራም የለም።", om: "Ammaaf sagantaan hin jiru.", ar: "لا توجد برامج بعد." },
   Edit: { am: "አርትዕ", om: "Gulaali" }, Delete: { am: "አጥፋ", om: "Haqi" }, "Cancel editing": { am: "አርትዖት ይተው", om: "Gulaaluu dhiisi" },
   "Delete this content item?": { am: "ይህን ይዘት ማጥፋት ይፈልጋሉ?", om: "Qabiyyee kana haquu barbaaddaa?" },
   "Update the memory.": { am: "ትዝታውን አዘምን።", om: "Yaadannoo haaromsi." },
@@ -90,9 +90,9 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
   "Select a local image; it will be uploaded securely and saved with this record.": { am: "ከመሳሪያዎ ምስል ይምረጡ፤ በደህና ተጭኖ ከዚህ መዝገብ ጋር ይቀመጣል።", om: "Suuraa meeshaa kee irraa fili; nageenyaan olkaa'amee galmee kana waliin kuufama." },
   "Selected cover preview": { am: "የተመረጠው የሽፋን ቅድመ እይታ", om: "Durargii suuraa haguuggii filatame" }, "No cover image yet": { am: "እስካሁን የሽፋን ምስል የለም", om: "Ammaaf suuraan haguuggii hin jiru" },
   "Replace image": { am: "ምስል ቀይር", om: "Suuraa bakka buusi" }, "Choose local image": { am: "ከመሳሪያ ምስል ምረጥ", om: "Suuraa meeshaa irraa fili" }, "Remove image": { am: "ምስል አስወግድ", om: "Suuraa haqi" },
-  "Add news": { am: "ዜና ጨምር", om: "Oduu dabali" },
-  "Add program": { am: "ፕሮግራም ጨምር", om: "Sagantaa dabali" },
-  "Add gallery item": { am: "የማዕከለ ስዕል ይዘት ጨምር", om: "Qabiyyee kuusaa dabali" },
+  "Add news": { am: "ዜና ጨምር", om: "Oduu dabali", ar: "إضافة خبر" },
+  "Add program": { am: "ፕሮግራም ጨምር", om: "Sagantaa dabali", ar: "إضافة برنامج" },
+  "Add gallery item": { am: "የማዕከለ ስዕል ይዘት ጨምር", om: "Qabiyyee kuusaa dabali", ar: "إضافة عنصر للمعرض" },
   "Loading saved items…": { am: "የተቀመጡ ይዘቶች በመጫን ላይ…", om: "Qabiyyeen olkaa'aman fe'amaa jiru…" },
 };
 
