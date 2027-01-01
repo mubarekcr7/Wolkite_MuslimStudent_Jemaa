@@ -5586,3 +5586,9 @@ html.dark .gallery-filters button[aria-pressed="true"] {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
 }
+
+.admin-login-card .admin-kicker {
+  display: block;
+  text-align: center;
+  width: 100%;
+}
