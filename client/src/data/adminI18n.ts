@@ -97,6 +97,21 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
 };
 
 const arabicTranslations: Record<string, string> = {
+  "Opening the admin area…": "جارٍ فتح لوحة الإدارة…",
+  "Signed in to the admin workspace": "تم تسجيل الدخول إلى مساحة عمل الإدارة",
+  "Request status updated": "تم تحديث حالة الطلب",
+  "Suggestion status updated": "تم تحديث حالة الاقتراح",
+  "Request removed": "تم حذف الطلب",
+  "Admin credentials updated": "تم تحديث بيانات دخول الإدارة",
+  "Add a media URL or upload a file before saving.": "أضف رابطاً للوسائط أو ارفع ملفاً قبل الحفظ.",
+  "Wolkite Muslim Student Association · Secure Area": "جمعية الطلاب المسلمين في ولكيتي · منطقة آمنة",
+  "Keep the public summary useful and easy to scan.": "اجعل الملخص العام مفيداً وسهل القراءة.",
+  "Explain when, where, and why students should join.": "وضّح متى وأين ولماذا ينبغي للطلاب الانضمام.",
+  "Loading saved items": "جارٍ تحميل العناصر المحفوظة",
+  "Uploading…": "جارٍ الرفع…",
+  "Upload thumbnail": "رفع صورة مصغّرة",
+  "Saving…": "جارٍ الحفظ…",
+  "Delete this content item?": "هل تريد حذف عنصر المحتوى هذا؟",
   Gallery: "المعرض",
   "Student ideas": "أفكار الطلاب",
   "Program suggestions": "اقتراحات البرامج",
@@ -172,6 +187,6 @@ const arabicTranslations: Record<string, string> = {
 
 export function translateAdmin(language: Language, text: string) {
   if (language === "en") return text;
-  if (language === "ar") return arabicTranslations[text] ?? text;
+  if (language === "ar") return arabicTranslations[text] ?? translations[text]?.ar ?? text;
   return translations[text]?.[language] ?? text;
 }
