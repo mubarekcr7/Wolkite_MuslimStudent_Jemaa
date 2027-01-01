@@ -4513,6 +4513,38 @@ html[lang="am"] .gallery-page .section-kicker { letter-spacing: 0; line-height: 
 .admin-form-section .upload-button { width: fit-content; }
 .gallery-loading { padding: 80px 0; color: var(--ink-soft); text-align: center; }
 .gallery-lightbox-card video, .gallery-lightbox-card iframe { display: block; width: min(100%, 760px); aspect-ratio: 16 / 9; border: 0; background: #091814; object-fit: contain; }
+
+/* Arabic admin workspace */
+[dir="rtl"] .admin-shell,
+[dir="rtl"] .admin-login-shell {
+  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+[dir="rtl"] .admin-header { direction: rtl; }
+[dir="rtl"] .admin-back { justify-self: end; }
+[dir="rtl"] .admin-header-actions { justify-self: start; }
+[dir="rtl"] .admin-header > div:nth-child(2) { text-align: center; }
+[dir="rtl"] .admin-alert button { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .admin-card-title,
+[dir="rtl"] .admin-form-section-title,
+[dir="rtl"] .admin-record,
+[dir="rtl"] .join-request-row,
+[dir="rtl"] .admin-suggestion-topline,
+[dir="rtl"] .admin-suggestion-footer { direction: rtl; }
+[dir="rtl"] .admin-form-card label,
+[dir="rtl"] .admin-settings-form label,
+[dir="rtl"] .admin-login-card label { text-align: right; letter-spacing: 0; }
+[dir="rtl"] .admin-form-card input,
+[dir="rtl"] .admin-form-card textarea,
+[dir="rtl"] .admin-settings-form input,
+[dir="rtl"] .admin-login-card input,
+[dir="rtl"] .admin-form-card select,
+[dir="rtl"] .join-request-actions select { text-align: right; }
+[dir="rtl"] .admin-input-with-icon svg { left: auto; right: 12px; }
+[dir="rtl"] .admin-input-with-icon input { padding-left: 12px !important; padding-right: 35px !important; }
+[dir="rtl"] .admin-login-toolbar { right: auto; left: clamp(20px, 5vw, 64px); }
+[dir="rtl"] .admin-login-card { text-align: right; }
+[dir="rtl"] .admin-login-card .admin-submit,
+[dir="rtl"] .admin-settings-form .admin-submit { justify-self: start; }
 .gallery-lightbox-card iframe { min-height: 420px; }
 
 @media (max-width: 900px) {
